@@ -1,0 +1,27 @@
+local p = game:GetService("Players").LocalPlayer
+local tool = {"[Flintlock]"}
+
+local function s(t)
+    if t and t:FindFirstChild("GunData") then
+        local m = require(t.GunData)
+        m["slowdown_time"] = -math.huge
+        m["cooldown"] = -math.huge
+    end
+end
+
+while true do
+    local c = p.Character or p.CharacterAdded:Wait()
+    local b = p:WaitForChild("Backpack")
+
+    for _, t in ipairs(c:GetChildren()) do if t:IsA("Tool") then s(t) end end
+    for _, t in ipairs(b:GetChildren()) do if t:IsA("Tool") then s(t) end end
+
+    for _, n in ipairs(tool) do
+        local g = c:FindFirstChild(n)
+        if g and g:FindFirstChild("Script") and g.Script:FindFirstChild("Ammo") and g.Script.Ammo:FindFirstChild("CLIENT") then
+            g.Script.Ammo.CLIENT.Value = math.huge
+        end
+    end
+
+    wait(1)
+end
